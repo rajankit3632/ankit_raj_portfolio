@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Global Lavender & Sky Blue Theme Tokens */
+  --color-primary: #6c63ff;
+  --color-primary-hover: #584ff0;
+  --color-secondary: #38bdf8;
+  --color-secondary-hover: #22b1f2;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-ink: #172033;
+  --color-accent: #a78bfa;
+}
+
+:root {
+  --theme-primary: #6c63ff;
+  --theme-primary-hover: #584ff0;
+  --theme-secondary: #38bdf8;
+  --theme-secondary-hover: #22b1f2;
+  --theme-background: #f8fafc;
+  --theme-surface: #ffffff;
+  --theme-text: #172033;
+  --theme-accent: #a78bfa;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    color: var(--theme-text);
+    background-color: var(--theme-background);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: var(--theme-primary);
+  }
+
+  :is(button, a, input, textarea, select):focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
+  }
+}
+
+.portfolio-bg-image {
+  background-image: url("/images/portfolio-bg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
